@@ -1,5 +1,9 @@
 # Blackjack x64
 
+![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Build: Pending](https://img.shields.io/badge/Build-Pending-lightgrey.svg)
+
 Blackjack is an independently developed, Unix-like operating system. This repository assembles the Blackjack distribution for Intel and AMD 64-bit systems from prebuilt packages and boot components.
 
 **Status: Active development — pre-release.** The distribution builder is being established; a complete independent build is not yet available.
