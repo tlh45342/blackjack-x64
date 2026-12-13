@@ -1,0 +1,51 @@
+name: Build Blackjack x64
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GUPPY_VERSION: v0.0.48
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Guppy
+        run: |
+          BASE=https://github.com/tlh45342/guppy/releases/download
+          curl -fL --retry 3 -O "$BASE/$GUPPY_VERSION/guppy-linux-x64.tar.gz"
+          curl -fL --retry 3 -O "$BASE/$GUPPY_VERSION/SHA256SUMS-linux"
+          sha256sum -c SHA256SUMS-linux
+          tar -xzf guppy-linux-x64.tar.gz
+          sudo install -m 755 guppy /usr/local/bin/guppy
+      - run: make check
+      - run: make
+      - name: Package image
+        run: |
+          cd dist
+          zip blackjack-x64.zip blackjack.vhd
+          sha256sum blackjack-x64.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: blackjack-x64
+          path: |
+            dist/blackjack-x64.zip
+            dist/SHA256SUMS
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: blackjack-x64
+          path: release
+      - run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -2,11 +2,16 @@
 
 ![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Build: Pending](https://img.shields.io/badge/Build-Pending-lightgrey.svg)
+[![Build](https://github.com/tlh45342/blackjack-x64/actions/workflows/build.yml/badge.svg)](https://github.com/tlh45342/blackjack-x64/actions/workflows/build.yml)
 
 Blackjack is an independently developed, Unix-like operating system. This repository assembles the Blackjack distribution for Intel and AMD 64-bit systems from prebuilt packages and boot components.
 
 **Status: Active development — pre-release.** The distribution builder is being established; an initial package-based VHD has been assembled and booted in QEMU; broader testing remains pending.
+
+## Downloads
+
+- [Latest release](https://github.com/tlh45342/blackjack-x64/releases/latest) (pending first release)
+- [Development builds](https://github.com/tlh45342/blackjack-x64/actions/workflows/build.yml)
 
 ## Purpose
 
