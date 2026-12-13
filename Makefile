@@ -1,10 +1,8 @@
-FORMAT ?= vhd
-REPO ?= P:/pool
-.PHONY: all check
-all:
-	@echo Image assembly is not implemented yet.
-	@exit 1
+include config.mk
+.PHONY: all check clean
+all: check
+	$(PYTHON) scripts/assemble.py "$(REPO)"
 check:
-	guppy version
-	@echo Full prerequisite validation is pending.
-	@exit 1
+	$(PYTHON) scripts/check.py "$(REPO)" "$(FORMAT)"
+clean:
+	$(PYTHON) -c "import shutil; shutil.rmtree('build',ignore_errors=True); shutil.rmtree('dist',ignore_errors=True)"

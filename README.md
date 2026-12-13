@@ -28,7 +28,8 @@ Blackjack x64 is a distribution assembly project, not a compiler or kernel sourc
 
 - GNU Make
 - Guppy (development environment currently uses 0.0.48, build 83)
-- A compatible Blackjack package repository
+- Python 3
+- Prebuilt Blackjack packages (included in this repository)
 
 
 Public tool download instructions and minimum supported versions will be documented in [BUILD.md](docs/BUILD.md).
@@ -44,7 +45,7 @@ A hypervisor is not required to assemble the distribution. Intended runtime envi
 
 QEMU is the current boot-test environment. Other platforms are targets, not yet certified or independently validated by this distribution builder. Select the appropriate image format for your environment.
 
-## Planned build interface
+## Build
 
 ```sh
 make check
@@ -52,11 +53,11 @@ make
 make FORMAT=vhd REPO=./packages
 ```
 
-The intended default output is `dist/blackjack.vhd`. These commands are currently scaffolding and do not yet produce a complete image.
+The default output is `dist/blackjack.vhd`. Defaults are defined in `config.mk`. The initial image has booted in QEMU.
 
 | Format | Roadmap |
 | --- | --- |
-| VHD | Initial target |
+| VHD | Implemented |
 | VMDK | Planned |
 | VDI | Planned |
 | ISO | Planned bootable installation media |
