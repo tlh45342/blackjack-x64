@@ -1,0 +1,7 @@
+# Candidate packages; contents and compatibility not yet validated.
+all/base-files_0.0.1_all.deb
+x86-64/blackjack-kernel_0.0.1_x86-64.deb
+x86-64/coreutils_0.0.1_x86-64.deb
+x86-64/ansi-colors_0.0.2_x86-64.deb
+x86-64/sh_0.0.6_x86-64.deb
+x86-64/dpkg_0.0.1_x86-64.deb

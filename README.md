@@ -1,0 +1,50 @@
+# Blackjack x64
+
+Blackjack is an independently developed, Unix-like operating system. This repository assembles the Blackjack distribution for Intel and AMD 64-bit systems from prebuilt packages and boot components.
+
+**Status: Active development — pre-release.** The distribution builder is being established; a complete independent build is not yet available.
+
+## Design
+
+Blackjack x64 is a distribution assembly project, not a compiler or kernel source tree. Guppy performs disk and filesystem construction and package installation. No C compiler or assembler should be required to assemble a release.
+
+## Build prerequisites
+
+- GNU Make
+- Guppy (development environment currently uses 0.0.48, build 83)
+- A compatible Blackjack package repository
+- QEMU (optional, for boot testing)
+
+Public tool download instructions and minimum supported versions will be documented in [BUILD.md](docs/BUILD.md).
+
+## Planned build interface
+
+```sh
+make check
+make
+make FORMAT=vhd REPO=./packages
+```
+
+The intended default output is `dist/blackjack.vhd`. These commands are currently scaffolding and do not yet produce a complete image.
+
+| Format | Roadmap |
+| --- | --- |
+| VHD | Initial target |
+| VMDK | Planned |
+| VDI | Planned |
+| ISO | Planned bootable installation media |
+| QCOW2 | Future |
+
+## OX
+
+OX is a related graphical desktop initiative for Blackjack. An x64 graphical edition is being discussed and developed separately. The initial Blackjack x64 distribution focuses on the console environment; OX is not a prerequisite for building or running it.
+
+## Documentation
+
+- [Build prerequisites](docs/BUILD.md)
+- [Build contract](docs/BUILD-CONTRACT.md)
+- [Initial component audit](docs/DIST-02-AUDIT.md)
+
+## License
+
+See [LICENSE](LICENSE). Individual distribution components retain their respective licenses.
