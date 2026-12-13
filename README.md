@@ -6,11 +6,19 @@
 
 Blackjack is an independently developed, Unix-like operating system. This repository assembles the Blackjack distribution for Intel and AMD 64-bit systems from prebuilt packages and boot components.
 
-**Status: Active development — pre-release.** The distribution builder is being established; a complete independent build is not yet available.
+**Status: Active development — pre-release.** The distribution builder is being established; an initial package-based VHD has been assembled and booted in QEMU; broader testing remains pending.
 
 ## Purpose
 
 Blackjack is an educational operating system development project. Its purpose is to explore, understand and document how operating systems, kernels, toolchains, filesystems and distributions are built. The goal is learning through practical engineering, not creating another Unix-like operating system simply for the sake of having one.
+
+## Package compatibility and development status
+
+Blackjack remains an experimental, developmental operating system. Although it uses Debian-style package archives and familiar Unix command names, its packages are not complete replicas of standard Debian packages. Package names do not imply equivalent functionality, binary compatibility, or the availability of every application or command-line option found in Debian.
+
+The package sources are intended to be as architecture-independent as practical, with architecture-specific ports where necessary. The wider Blackjack project targets x86-64, ARMv7 (ARM7 project), AArch64, x86 and T32. Availability and functionality vary by architecture and development stage.
+
+Networking is under active development. Its architecture and implementation approach remain subjects of ongoing discussion and experimentation. A complete networking stack should not be assumed to be available.
 
 ## Design
 
