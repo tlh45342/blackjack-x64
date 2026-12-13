@@ -13,9 +13,20 @@ Blackjack x64 is a distribution assembly project, not a compiler or kernel sourc
 - GNU Make
 - Guppy (development environment currently uses 0.0.48, build 83)
 - A compatible Blackjack package repository
-- QEMU (optional, for boot testing)
+
 
 Public tool download instructions and minimum supported versions will be documented in [BUILD.md](docs/BUILD.md).
+
+## Running Blackjack (optional)
+
+A hypervisor is not required to assemble the distribution. Intended runtime environments include:
+
+- QEMU / KVM
+- Oracle VirtualBox
+- VMware ESXi and other compatible VMware products
+- Bare-metal Intel/AMD x86-64 hardware (future installation and hardware compatibility testing)
+
+QEMU is the current boot-test environment. Other platforms are targets, not yet certified or independently validated by this distribution builder. Select the appropriate image format for your environment.
 
 ## Planned build interface
 
@@ -48,3 +59,6 @@ OX is a related graphical desktop initiative for Blackjack. An x64 graphical edi
 ## License
 
 See [LICENSE](LICENSE). Individual distribution components retain their respective licenses.
+
+**Author:** Tom Hamilton
+
