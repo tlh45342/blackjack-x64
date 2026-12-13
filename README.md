@@ -4,6 +4,10 @@ Blackjack is an independently developed, Unix-like operating system. This reposi
 
 **Status: Active development — pre-release.** The distribution builder is being established; a complete independent build is not yet available.
 
+## Purpose
+
+Blackjack is an educational operating system development project. Its purpose is to explore, understand and document how operating systems, kernels, toolchains, filesystems and distributions are built. The goal is learning through practical engineering, not creating another Unix-like operating system simply for the sake of having one.
+
 ## Design
 
 Blackjack x64 is a distribution assembly project, not a compiler or kernel source tree. Guppy performs disk and filesystem construction and package installation. No C compiler or assembler should be required to assemble a release.
@@ -61,4 +65,3 @@ OX is a related graphical desktop initiative for Blackjack. An x64 graphical edi
 See [LICENSE](LICENSE). Individual distribution components retain their respective licenses.
 
 **Author:** Tom Hamilton
-
